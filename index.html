@@ -119,6 +119,21 @@
           </div>
         </div>
 
+        <!-- Row 3: Current Position & Total Experience -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2">Current Position / Role <span class="text-red-500">*</span></label>
+            <input type="text" name="currentPosition" required placeholder="Current Position / Role"
+              oninput="updateTravelQuestion()" onchange="updateTravelQuestion()"
+              class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2">Total Experience <span class="text-red-500">*</span></label>
+            <input type="text" name="experience" required placeholder="Total Experience (e.g. 2 Years)"
+              class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          </div>
+        </div>
+
         <!-- Conditional question for BDE applicants -->
         <div id="travelQuestion" class="hidden rounded-2xl bg-purple-50/70 border border-purple-100 p-5">
           <fieldset>
@@ -136,20 +151,6 @@
               </label>
             </div>
           </fieldset>
-        </div>
-
-        <!-- Row 3: Current Position & Total Experience -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-bold text-slate-800 mb-2">Current Position / Role <span class="text-red-500">*</span></label>
-            <input type="text" name="currentPosition" required placeholder="Current Position / Role"
-              class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-bold text-slate-800 mb-2">Total Experience <span class="text-red-500">*</span></label>
-            <input type="text" name="experience" required placeholder="Total Experience (e.g. 2 Years)"
-              class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
-          </div>
         </div>
 
         <!-- Row 4: Full Address -->
@@ -281,13 +282,16 @@
 
     function updateTravelQuestion() {
       const role = currentPositionInput.value.trim().toLowerCase();
-      const isBdeRole = /\bbde\b/.test(role);
+      const isBdeRole = role.includes('bde');
       travelQuestion.classList.toggle('hidden', !isBdeRole);
+      travelQuestion.style.display = isBdeRole ? 'block' : 'none';
       travelAnswerInputs.forEach(input => {
         input.required = isBdeRole;
         if (!isBdeRole) input.checked = false;
       });
     }
+
+    updateTravelQuestion();
 
     currentPositionInput.addEventListener('input', updateTravelQuestion);
     currentPositionInput.addEventListener('change', updateTravelQuestion);
