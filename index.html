@@ -119,6 +119,25 @@
           </div>
         </div>
 
+        <!-- Conditional question for BDE applicants -->
+        <div id="travelQuestion" class="hidden rounded-2xl bg-purple-50/70 border border-purple-100 p-5">
+          <fieldset>
+            <legend class="block text-sm font-bold text-slate-800 mb-3">
+              Are you comfortable travelling to another city for work? <span class="text-red-500">*</span>
+            </legend>
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 cursor-pointer hover:border-purple-300">
+                <input type="radio" name="travelComfort" value="YES" class="accent-purple-700" />
+                YES
+              </label>
+              <label class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 cursor-pointer hover:border-purple-300">
+                <input type="radio" name="travelComfort" value="NO" class="accent-purple-700" />
+                NO
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
         <!-- Row 3: Current Position & Total Experience -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
@@ -256,6 +275,23 @@
     const FORM_URL = window.location.href;
     let qrGenerated = false;
 
+    const currentPositionInput = document.querySelector('[name="currentPosition"]');
+    const travelQuestion = document.getElementById('travelQuestion');
+    const travelAnswerInputs = document.querySelectorAll('input[name="travelComfort"]');
+
+    function updateTravelQuestion() {
+      const role = currentPositionInput.value.trim().toLowerCase();
+      const isBdeRole = /\\bbde\\b/.test(role);
+      travelQuestion.classList.toggle('hidden', !isBdeRole);
+      travelAnswerInputs.forEach(input => {
+        input.required = isBdeRole;
+        if (!isBdeRole) input.checked = false;
+      });
+    }
+
+    currentPositionInput.addEventListener('input', updateTravelQuestion);
+    currentPositionInput.addEventListener('change', updateTravelQuestion);
+
     function openQrModal() {
       const modal = document.getElementById('qrModal');
       modal.classList.remove('hidden');
@@ -313,6 +349,7 @@
         phone: fd.get("phone"),
         age: fd.get("age"),
         currentPosition: fd.get("currentPosition"),
+        travelComfort: fd.get("travelComfort") || "",
         experience: fd.get("experience"),
         fullAddress: fd.get("fullAddress"),
         currentCtc: fd.get("currentCtc"),
