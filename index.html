@@ -281,7 +281,7 @@
 
     function updateTravelQuestion() {
       const role = currentPositionInput.value.trim().toLowerCase();
-      const isBdeRole = /\\bbde\\b/.test(role);
+      const isBdeRole = /\bbde\b/.test(role);
       travelQuestion.classList.toggle('hidden', !isBdeRole);
       travelAnswerInputs.forEach(input => {
         input.required = isBdeRole;
