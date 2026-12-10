@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Glox | Talent &amp; Recruitment Portal</title>
-  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="./640429284_18025733246623189_1119347091400493707_n.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <img
-          src="./logo.jpg"
+          src="./640429284_18025733246623189_1119347091400493707_n.jpg"
           alt="Glox"
           class="w-10 h-10 rounded-xl object-cover shadow-sm shrink-0"
         />
@@ -82,7 +82,7 @@
 
         <!-- Exact Uploaded Logo -->
         <img
-          src="./logo.jpg"
+          src="./640429284_18025733246623189_1119347091400493707_n.jpg"
           alt="Glox"
           class="hidden sm:block w-24 h-24 rounded-2xl border-2 border-white/90 shadow-lg object-cover shrink-0"
         />
@@ -124,7 +124,6 @@
           <div>
             <label class="block text-sm font-bold text-slate-800 mb-2">Current Position / Role <span class="text-red-500">*</span></label>
             <input type="text" name="currentPosition" required placeholder="Current Position / Role"
-              oninput="updateTravelQuestion()" onchange="updateTravelQuestion()"
               class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
           </div>
           <div>
@@ -132,25 +131,6 @@
             <input type="text" name="experience" required placeholder="Total Experience (e.g. 2 Years)"
               class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none" />
           </div>
-        </div>
-
-        <!-- Conditional question for BDE applicants -->
-        <div id="travelQuestion" class="hidden rounded-2xl bg-purple-50/70 border border-purple-100 p-5">
-          <fieldset>
-            <legend class="block text-sm font-bold text-slate-800 mb-3">
-              Are you comfortable travelling to another city for work? <span class="text-red-500">*</span>
-            </legend>
-            <div class="flex flex-wrap gap-3">
-              <label class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 cursor-pointer hover:border-purple-300">
-                <input type="radio" name="travelComfort" value="YES" class="accent-purple-700" />
-                YES
-              </label>
-              <label class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 cursor-pointer hover:border-purple-300">
-                <input type="radio" name="travelComfort" value="NO" class="accent-purple-700" />
-                NO
-              </label>
-            </div>
-          </fieldset>
         </div>
 
         <!-- Row 4: Full Address -->
@@ -246,7 +226,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-2.5">
-          <img src="./logo.jpg" alt="Glox"
+          <img src="./640429284_18025733246623189_1119347091400493707_n.jpg" alt="Glox"
             class="w-7 h-7 rounded-lg object-cover" />
           <h3 class="font-bold text-slate-900">Scan to Apply — Glox</h3>
         </div>
@@ -275,26 +255,6 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_Oy8hKcc2SIxB2qTWWe3r_bEwYB1NBe8ljIzsd2zI70mPfSZh8OPliYMGuAfy92AP/exec";
     const FORM_URL = window.location.href;
     let qrGenerated = false;
-
-    const currentPositionInput = document.querySelector('[name="currentPosition"]');
-    const travelQuestion = document.getElementById('travelQuestion');
-    const travelAnswerInputs = document.querySelectorAll('input[name="travelComfort"]');
-
-    function updateTravelQuestion() {
-      const role = currentPositionInput.value.trim().toLowerCase();
-      const isBdeRole = role.includes('bde');
-      travelQuestion.classList.toggle('hidden', !isBdeRole);
-      travelQuestion.style.display = isBdeRole ? 'block' : 'none';
-      travelAnswerInputs.forEach(input => {
-        input.required = isBdeRole;
-        if (!isBdeRole) input.checked = false;
-      });
-    }
-
-    updateTravelQuestion();
-
-    currentPositionInput.addEventListener('input', updateTravelQuestion);
-    currentPositionInput.addEventListener('change', updateTravelQuestion);
 
     function openQrModal() {
       const modal = document.getElementById('qrModal');
@@ -353,7 +313,6 @@
         phone: fd.get("phone"),
         age: fd.get("age"),
         currentPosition: fd.get("currentPosition"),
-        travelComfort: fd.get("travelComfort") || "",
         experience: fd.get("experience"),
         fullAddress: fd.get("fullAddress"),
         currentCtc: fd.get("currentCtc"),
