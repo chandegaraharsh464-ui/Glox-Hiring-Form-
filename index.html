@@ -38,6 +38,13 @@
       border-color: #7c3aed;
       box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
     }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeSlide 0.25s ease forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen text-slate-900">
@@ -90,6 +97,38 @@
 
       <!-- Form Section -->
       <form id="hiringForm" class="pt-7 px-2 sm:px-4 pb-3 space-y-5">
+
+        <!-- Role Selection (Triggers Conditional BDE Travel Question) -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-2">Which role are you applying for? <span class="text-red-500">*</span></label>
+          <select id="appliedRole" name="appliedRole" required onchange="handleRoleChange()"
+            class="glox-pill-input w-full px-5 py-3 text-sm text-slate-900 outline-none cursor-pointer">
+            <option value="" disabled selected>Select Job Role</option>
+            <option value="Business Development Executive (BDE)">Business Development Executive (BDE)</option>
+            <option value="Telecaller">Telecaller</option>
+            <option value="Digital Marketer">Digital Marketer</option>
+            <option value="Video Editor">Video Editor</option>
+            <option value="Videographer">Videographer</option>
+            <option value="Graphic Designer">Graphic Designer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Conditional Question: Shown ONLY when BDE is selected -->
+        <div id="bdeTravelWrapper" class="hidden animate-reveal bg-purple-50/90 border border-purple-200/80 rounded-2xl p-4 sm:p-5">
+          <label class="block text-sm font-bold text-purple-950 mb-2">
+            Are you comfortable traveling to another city for work? <span class="text-red-500">*</span>
+          </label>
+          <select id="comfortableTraveling" name="comfortableTraveling"
+            class="glox-pill-input !bg-white border !border-purple-200 w-full px-5 py-3 text-sm text-slate-900 outline-none cursor-pointer">
+            <option value="" disabled selected>Select an option</option>
+            <option value="Yes, comfortable traveling to other cities">Yes, comfortable traveling to other cities</option>
+            <option value="Yes, for short trips only">Yes, for short trips only</option>
+            <option value="No, local city only">No, local city only</option>
+          </select>
+        </div>
 
         <!-- Row 1: Full Name & Email ID -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -256,6 +295,21 @@
     const FORM_URL = window.location.href;
     let qrGenerated = false;
 
+    function handleRoleChange() {
+      const roleSelect = document.getElementById('appliedRole');
+      const travelWrapper = document.getElementById('bdeTravelWrapper');
+      const travelSelect = document.getElementById('comfortableTraveling');
+
+      if (roleSelect.value === 'Business Development Executive (BDE)') {
+        travelWrapper.classList.remove('hidden');
+        travelSelect.required = true;
+      } else {
+        travelWrapper.classList.add('hidden');
+        travelSelect.required = false;
+        travelSelect.value = '';
+      }
+    }
+
     function openQrModal() {
       const modal = document.getElementById('qrModal');
       modal.classList.remove('hidden');
@@ -307,7 +361,14 @@
       btn.innerHTML = '<span>Submitting...</span>';
 
       const fd = new FormData(this);
+      const appliedRole = fd.get("appliedRole") || "";
+      const travelAnswer = appliedRole === 'Business Development Executive (BDE)'
+        ? (fd.get("comfortableTraveling") || "")
+        : "N/A";
+
       const payload = {
+        appliedRole: appliedRole,
+        comfortableTraveling: travelAnswer,
         fullName: fd.get("fullName"),
         email: fd.get("email"),
         phone: fd.get("phone"),
@@ -343,6 +404,7 @@
 
     function resetForm() {
       document.getElementById('hiringForm').reset();
+      handleRoleChange();
       document.getElementById('successBox').classList.add('hidden');
       document.getElementById('hiringForm').classList.remove('hidden');
     }
